@@ -24,14 +24,14 @@ export default function Header({ onNavigate, currentView }) {
         <button
           type="button"
           onClick={handleLogoClick}
-          className="flex items-center focus:outline-none cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+          className="flex items-center focus:outline-none cursor-pointer transition-transform duration-200 hover:scale-102 active:scale-98"
           aria-label="Home"
         >
           <svg
             viewBox="0 0 300 240"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-9 h-9 sm:w-10 sm:h-10"
+            className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0"
           >
             {/* Heads */}
             <circle cx="80" cy="45" r="18" fill="#35D0A4" />
@@ -45,6 +45,10 @@ export default function Header({ onNavigate, currentView }) {
             <path d="M 98,125 A 60 60 0 0,0 98,185" stroke="#48494F" strokeWidth="18" fill="none" />
             <path d="M 202,125 A 60 60 0 0,1 202,185" stroke="#48494F" strokeWidth="18" fill="none" />
           </svg>
+          <span className="ml-2.5 text-[18px] sm:text-[19px] font-black tracking-tight font-sans select-none flex items-center">
+            <span className="text-[#0F766E]">MarTech</span>
+            <span className="text-[#F97316]">Adda</span>
+          </span>
         </button>
 
         {/* Navigation Links (Desktop) */}

@@ -20,23 +20,23 @@ export default function FAQAccordion({ questions }) {
   }, []);
 
   return (
-    <div className="flex-1 bg-white border border-gray-200/50 rounded-[20px] p-5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.015)] w-full">
-      <div className="flex flex-col">
-        {questions && questions.length > 0 ? (
-          questions.map((item) => (
-            <FAQItem
-              key={item.id}
-              item={item}
-              isOpen={openId === item.id}
-              onToggle={handleToggle}
-            />
-          ))
-        ) : (
-          <p className="text-gray-400 text-center py-12 text-[14px]">
+    <div className="flex-1 flex flex-col gap-3.5 w-full">
+      {questions && questions.length > 0 ? (
+        questions.map((item) => (
+          <FAQItem
+            key={item.id}
+            item={item}
+            isOpen={openId === item.id}
+            onToggle={handleToggle}
+          />
+        ))
+      ) : (
+        <div className="bg-white border border-gray-200/50 rounded-[20px] p-12 text-center shadow-[0_8px_30px_rgba(0,104,101,0.015)]">
+          <p className="text-gray-400 text-[14px] font-bold">
             No questions found in this category.
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

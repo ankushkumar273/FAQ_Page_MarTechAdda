@@ -6,6 +6,8 @@ import Footer from '../components/Footer';
 import SearchInput from '../components/SearchInput';
 import { faqCategories } from '../data/faqData';
 
+
+
 export default function FAQPage({ onNavigate }) {
   // Category state
   const [activeCategoryId, setActiveCategoryId] = useState('general');
@@ -99,32 +101,53 @@ export default function FAQPage({ onNavigate }) {
   const isSearching = searchQuery.trim().length > 0;
 
   return (
-    <div className="min-h-screen bg-[#F3F7F6] flex flex-col font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-white via-[#F4FFFD] to-[#EEF9FF] flex flex-col font-sans relative overflow-hidden">
       {/* Header */}
       <Header onNavigate={onNavigate} currentView="faq" />
 
       {/* Main Content Area */}
-      <main className="flex-grow relative overflow-hidden">
-        {/* Background Radial Glow Accent */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#006865]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+      <main className="flex-grow relative">
+        {/* Premium Background Blurry Accent Spheres (Teal, Green, Orange) */}
+        <div className="absolute top-[-5%] left-[5%] w-[380px] h-[380px] rounded-full bg-[#0F766E] opacity-[0.04] blur-[110px] pointer-events-none -z-10" />
+        <div className="absolute top-[-10%] right-[5%] w-[420px] h-[420px] rounded-full bg-[#14B8A6] opacity-[0.03] blur-[120px] pointer-events-none -z-10" />
+        <div className="absolute top-[12%] left-[45%] -translate-x-1/2 w-[320px] h-[320px] rounded-full bg-[#F97316] opacity-[0.02] blur-[95px] pointer-events-none -z-10" />
 
         {/* Hero Section */}
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 pt-16 pb-6 relative z-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 bg-[#FFF0EB] border border-[#FF6B4A]/10 text-[#FF6B4A] text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 shadow-sm shadow-[#FF6B4A]/5">
-            {/* Spark Icon */}
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499c-.195-.39-.569-.65-1.002-.65H9.75a1 1 0 00-.918.604l-1.92 4.482H4a1 1 0 00-.75 1.66l3.52 3.844-1.25 5.11a1 1 0 001.493 1.085l4.472-2.351 4.472 2.351a1 1 0 001.493-1.085l-1.25-5.11 3.52-3.844a1 1 0 00-.75-1.66h-2.912l-1.92-4.482A1 1 0 0011.48 3.499z" />
+          {/* Decorative Dotted Grid (Left Side) */}
+          <div className="absolute left-[-15px] xl:left-[-60px] top-1/2 -translate-y-1/2 w-28 h-28 opacity-[0.06] pointer-events-none hidden lg:block -z-10 text-[#006865]">
+            <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="hero-dots-decor" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="2" fill="currentColor" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#hero-dots-decor)" />
             </svg>
-            Resources & FAQ
+          </div>
+
+          {/* Decorative Overlapping Rings (Right Side) */}
+          <div className="absolute right-[-15px] xl:right-[-60px] top-1/2 -translate-y-1/2 w-36 h-36 opacity-[0.06] pointer-events-none hidden lg:block -z-10">
+            <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+              {/* Green Ring */}
+              <circle cx="90" cy="150" r="70" stroke="#35D0A4" strokeWidth="16" fill="none" />
+              {/* Teal Ring */}
+              <circle cx="150" cy="90" r="70" stroke="#0F766E" strokeWidth="16" fill="none" />
+              {/* Orange Ring */}
+              <circle cx="150" cy="150" r="70" stroke="#F97316" strokeWidth="16" fill="none" />
+            </svg>
+          </div>
+
+          {/* Badge */}
+          <div className="inline-flex items-center bg-[#EBF5F4] border border-[#0F766E]/10 text-[#0F766E] text-[10px] sm:text-[10.5px] font-extrabold tracking-widest uppercase px-3.5 py-1.5 rounded-full mb-6 shadow-sm shadow-[#0F766E]/5">
+            HELP CENTER
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl md:text-5.5xl font-black text-gray-900 tracking-tight mb-5 leading-[1.1]">
+          <h1 className="text-[32px] md:text-[40px] font-extrabold text-slate-900 tracking-[-0.02em] mb-5 leading-[1.2] font-sans">
             Frequently Asked{' '}
-            <span className="relative inline-block px-1.5 z-10">
-              <span className="absolute inset-x-0 bottom-2.5 h-4.5 bg-[#CDECEB]/70 -z-10 rounded-[4px]" />
-              <span className="text-[#006865]">Questions</span>
+            <span className="bg-gradient-to-r from-[#0F766E] via-[#14B8A6] to-[#F97316] bg-clip-text text-transparent inline-block">
+              Questions
             </span>
           </h1>
 
@@ -147,24 +170,37 @@ export default function FAQPage({ onNavigate }) {
           {isSearching ? (
             /* Search Mode: Display search sidebar and results list */
             <>
-              {/* Search Sidebar */}
+              {/* Search Sidebar (Aligned with CategorySidebar.jsx) */}
               <div className="w-full md:w-60 flex-shrink-0">
-                <div className="bg-white border border-gray-200/50 rounded-[20px] p-4 shadow-[0_8px_30px_rgb(0,0,0,0.015)] sticky top-24">
-                  <h3 className="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest mb-3.5 px-2">
+                <div className="bg-white border border-gray-200/50 rounded-[20px] p-4.5 shadow-[0_10px_35px_rgba(0,104,101,0.02)] sticky top-24">
+                  <h3 className="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest mb-4.5 px-2.5 select-none">
                     Matching Categories
                   </h3>
-                  <div className="flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-y-auto max-h-[450px] no-scrollbar pb-3 md:pb-0">
+                  <div className="flex flex-row md:flex-col gap-2.5 overflow-x-auto md:overflow-y-auto md:max-h-[460px] no-scrollbar pb-3 md:pb-0 scroll-smooth">
                     {/* All Results tab */}
                     <button
                       type="button"
                       onClick={() => setSelectedSearchCategoryId('all')}
-                      className={`flex-shrink-0 md:w-full flex items-center justify-between text-left px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold transition-all duration-200 cursor-pointer focus:outline-none hover:scale-[1.01] active:scale-[0.99] ${
+                      className={`flex-shrink-0 md:w-full flex items-center justify-between text-left pl-5.5 pr-4 py-3 rounded-xl text-[13.5px] transition-all duration-200 cursor-pointer focus:outline-none hover:translate-x-0.5 active:scale-[0.99] ${
                         selectedSearchCategoryId === 'all'
-                          ? 'bg-[#006865] text-white shadow-sm shadow-[#006865]/10'
-                          : 'text-gray-600 hover:text-[#006865] hover:bg-gray-50/80'
+                          ? 'bg-[#006865] text-white font-bold shadow-sm shadow-[#006865]/10'
+                          : 'text-gray-600 bg-white hover:bg-[#F0FAF9]/70 hover:text-[#006865] border border-transparent font-semibold'
                       }`}
                     >
-                      <span>All Results</span>
+                      <div className="flex items-center gap-2">
+                        <span className="tracking-tight py-0.5 font-sans">All Results</span>
+                        {selectedSearchCategoryId === 'all' && (
+                          <svg
+                            className="w-3.5 h-3.5 text-white flex-shrink-0"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                          </svg>
+                        )}
+                      </div>
                       <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-extrabold ${
                         selectedSearchCategoryId === 'all' ? 'bg-[#005c59] text-white' : 'bg-gray-100 text-gray-500'
                       }`}>
@@ -180,13 +216,26 @@ export default function FAQPage({ onNavigate }) {
                           key={c.id}
                           type="button"
                           onClick={() => setSelectedSearchCategoryId(c.id)}
-                          className={`flex-shrink-0 md:w-full flex items-center justify-between text-left px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold transition-all duration-200 cursor-pointer focus:outline-none hover:scale-[1.01] active:scale-[0.99] ${
+                          className={`flex-shrink-0 md:w-full flex items-center justify-between text-left pl-5.5 pr-4 py-3 rounded-xl text-[13.5px] transition-all duration-200 cursor-pointer focus:outline-none hover:translate-x-0.5 active:scale-[0.99] ${
                             isActive
-                              ? 'bg-[#006865] text-white shadow-sm shadow-[#006865]/10'
-                              : 'text-gray-600 hover:text-[#006865] hover:bg-gray-50/80'
+                              ? 'bg-[#006865] text-white font-bold shadow-sm shadow-[#006865]/10'
+                              : 'text-gray-700 bg-white hover:bg-[#F0FAF9]/70 hover:text-[#006865] border border-transparent font-semibold'
                           }`}
                         >
-                          <span>{c.name}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="tracking-tight py-0.5 font-sans">{c.name}</span>
+                            {isActive && (
+                              <svg
+                                className="w-3.5 h-3.5 text-white flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                                viewBox="0 0 24 24"
+                              >
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                              </svg>
+                            )}
+                          </div>
                           <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-extrabold ${
                             isActive ? 'bg-[#005c59] text-white' : 'bg-gray-100 text-gray-500'
                           }`}>
@@ -218,8 +267,8 @@ export default function FAQPage({ onNavigate }) {
                   </p>
                   <button
                     type="button"
-                    onClick={() => onNavigate && onNavigate('contact')}
-                    className="inline-flex items-center gap-2 bg-[#006865] hover:bg-[#005c59] text-white text-[13.5px] font-bold px-6 py-3 rounded-lg transition-colors shadow-sm cursor-pointer focus:outline-none hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    onClick={() => document.getElementById('support-section')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="inline-flex items-center gap-2 bg-[#006865] hover:bg-[#005c59] text-white text-[13.5px] font-bold px-6 py-3 rounded-xl shadow-sm hover:shadow-md cursor-pointer focus:outline-none hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                   >
                     Contact Support Team
                   </button>
